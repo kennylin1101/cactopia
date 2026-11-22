@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一植仙 CACTOPIA</title>
+<meta name="description" content="一植仙 CACTOPIA — 依品種選購烏羽玉屬植株。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="page"></main>
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+<script>
+(() => {
+  const A = window.APP;
+  const c = new URLSearchParams(location.search).get('c') || '銀冠玉';
+  const C = A.CATS[c];
+  A.init(C ? c : '');
+  const {$, imgOf, P, POSTS, esc} = A;
+  if (!C) {
+    $('#page').innerHTML = `<div class="notfound px"><h1>找不到這個分類</h1><p class="muted">「${esc(c)}」目前沒有頁面。</p><a class="pill" href="shop.html">看所有植株</a></div>`;
+    return;
+  }
+  document.title = `${c}｜一植仙 CACTOPIA`;
+  const list = P.filter(p => p.species === c);
+  const forms = [...new Set(list.flatMap(p => p.forms))];
+  const roots = [...new Set(list.map(p => p.root))];
+  const img = ([id, i]) => imgOf(id, i);
+  const FORM_IMG = {'大疣': [38,0], '皺疣': [19,0], '綴化': [16,0], '錦斑': [32,0], '毛毛': [18,0]};
+  const FORM_D = {'大疣': '疣粒大而隆起。', '皺疣': '表皮布滿皺褶紋路。', '綴化': '生長點變成一條線。', '錦斑': '帶黃、橘或粉色斑塊。', '毛毛': '刺座毛簇蓬鬆濃密。'};
+  const avail = list.filter(p => p.status === 'available');
+  const related = POSTS.filter(p => p.kind === 'knowledge' && (p.tags.includes(c) || p.tags.includes('烏羽玉')));
+
+  $('#page').innerHTML = `
+    <div class="cat-bar px">
+      <h1>${c}</h1>
+      <nav aria-label="${c}分類">
+        <a href="${A.shopUrl({species: c})}">全部 (${list.length})</a>
+        ${forms.map(f => `<a href="${A.shopUrl({species: c, form: f})}">${f}</a>`).join('')}
+        ${roots.map(r => `<a href="${A.shopUrl({species: c, root: r})}">${r}</a>`).join('')}
+      </nav>
+    </div>
+
+    <section class="px">
+      <div class="rail ${C.heroes.length > 1 ? '' : 'two'}" id="heroRail">
+        ${C.heroes.map(h => `
+          <a class="slide" href="${A.shopUrl(h.go)}">
+            <img src="${img(h.img)}" alt="${h.t}">
+            <span class="k">${h.k}</span><h3>${h.t}</h3><p>${h.d}</p><span class="pill">選購</span>
+          </a>`).join('')}
+      </div>
+    </section>
+
+    ${C.feat.length ? `<section class="block px"><div class="block-head"><h2>精選</h2></div>
+      <div class="featured">${C.feat.map(f => `
+        <a class="ftile" href="${A.shopUrl(f.go)}"><img src="${img(f.img)}" alt="${f.t}" loading="lazy">
+          <div class="cap"><span>${f.k}</span><h3>${f.t}</h3><span class="pill white">選購</span></div></a>`).join('')}</div></section>` : ''}
+
+    <section class="block px">
+      ${A.railHead(`${c}新上架`, 'newRail', `<a class="textbtn" href="${A.shopUrl({species: c})}">全部${c}</a>`)}
+      ${avail.length ? `<div class="rail" id="newRail">${avail.map(A.card).join('')}</div>` : '<p class="muted">目前沒有可購買的植株，下次上架會在 FB 社團公告。</p>'}
+    </section>
+
+    ${forms.length ? `<section class="block px">
+      ${A.railHead('依型態選購', 'formRail')}
+      <div class="rail four" id="formRail">${forms.map(f => `
+        <a class="stile" href="${A.shopUrl({species: c, form: f})}"><img src="${imgOf(...(FORM_IMG[f] || [57,0]))}" alt="${f}" loading="lazy">
+          <h3>${f}${c}</h3><p>${FORM_D[f] || ''}　${list.filter(p => p.forms.includes(f)).length} 株</p></a>`).join('')}</div>
+    </section>` : ''}
+
+    <section class="block px" id="intro">
+      <div class="intro">
+        <div><h2>認識${c}</h2><div class="latin">${C.latin}${C.alt ? `（亦作 ${C.alt}）` : ''}</div>
+          <div class="chips" style="margin-top:20px">${['實生', '實根', '降接'].map(r => `<a href="${A.shopUrl({species: c, root: r})}">${r}</a>`).join('')}</div></div>
+        <div>${C.intro.map(t => `<p>${t}</p>`).join('')}
+          <dl class="facts">${C.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
+      </div>
+    </section>
+
+    ${related.length ? `<section class="block px">${A.railHead('相關栽培知識', 'relRail')}
+      <div class="rail" id="relRail">${related.map(p => A.story(p)).join('')}</div></section>` : ''}
+
+    <section class="block px">
+      <div class="dir">
+        <div><h4>${c}</h4><a href="${A.shopUrl({species: c})}">所有${c}</a><a href="${A.shopUrl({species: c, avail: 1})}">只看可購買</a></div>
+        <div><h4>型態</h4>${forms.map(f => `<a href="${A.shopUrl({species: c, form: f})}">${c}${f}</a>`).join('') || '<span class="muted">即將上架</span>'}</div>
+        <div><h4>根系</h4>${roots.map(r => `<a href="${A.shopUrl({species: c, root: r})}">${r}${c}</a>`).join('')}</div>
+        <div><h4>其他品種</h4>${Object.keys(A.CATS).filter(k => k !== c).map(k => `<a href="${A.catUrl(k)}">${k}</a>`).join('')}<a href="${A.shopUrl({plan: '新手方案'})}">新手方案</a></div>
+      </div>
+    </section>`;
+})();
+</script>
+</body>
+</html>

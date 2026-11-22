@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>所有植株｜一植仙 CACTOPIA</title>
+<meta name="description" content="一植仙 CACTOPIA — 所有可購買的烏羽玉屬植株，依品種、型態、根系、價格篩選。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="crumbs px" id="crumbs"></div>
+  <div class="plp-top px">
+    <h1 id="plpTitle">所有植株</h1>
+    <div class="ctrl">
+      <button class="textbtn" id="filterToggle"><span id="filterLabel">隱藏篩選</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 8.25H10M6 8.25H3M21 15.75h-3M14 15.75H3"/><circle cx="8" cy="8.25" r="2"/><circle cx="16" cy="15.75" r="2"/></svg></button>
+      <label class="textbtn"><span class="sortlabel">排序：</span>
+        <select class="sortsel" id="sort"><option value="">推薦</option><option value="asc">價格：低到高</option><option value="desc">價格：高到低</option></select></label>
+    </div>
+  </div>
+  <div class="demo-note" id="demoNote" hidden>目前為<b>範例商品</b>：照片取自社團貼文，品種、尺寸和價格都是暫填。</div>
+  <div class="plp px" id="plp">
+    <aside class="filters" aria-label="篩選">
+      <div class="fhead"><h3>篩選</h3><button class="close" id="filtersClose" aria-label="關閉">✕</button></div>
+      <div class="quick" id="quick"></div>
+      <div id="fgroups"></div>
+    </aside>
+    <div>
+      <div class="pgrid" id="pgrid"></div>
+      <p class="empty" id="pempty" hidden>沒有符合條件的植株。<a class="rm" href="shop.html">清除篩選</a></p>
+    </div>
+    <div class="fdone"><button class="pill lg" id="filtersDone">查看結果</button></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+<script>
+(() => {
+  const A = window.APP;
+  const {$, P, S, isPlan} = A;
+  const PRICES = ['NT$1,000 以下','NT$1,001–3,000','NT$3,001–6,000','NT$6,001–10,000','NT$10,000 以上'];
+  const priceBand = (n) => PRICES[n <= 1000 ? 0 : n <= 3000 ? 1 : n <= 6000 ? 2 : n <= 10000 ? 3 : 4];
+  const GROUPS = [
+    {key:'species', name:'品種', vals:['銀冠玉','烏羽玉','翠冠玉','其他'], get:p => [p.species]},
+    {key:'form', name:'型態', vals:['大疣','皺疣','綴化','錦斑','毛毛'], get:p => p.forms},
+    {key:'root', name:'根系', vals:['實生','實根','降接'], get:p => [p.root]},
+    {key:'price', name:'價格', vals:PRICES, get:p => [priceBand(p.price)]},
+    {key:'plan', name:'系列', vals:['新手方案'], get:p => isPlan(p) ? ['新手方案'] : []},
+  ];
+
+  // ----- state from URL -----
+  const params = new URLSearchParams(location.search);
+  const sel = Object.fromEntries(GROUPS.map(g => [g.key, new Set((params.get(g.key) || '').split(',').filter(Boolean))]));
+  let avail = params.get('avail') === '1';
+  $('#sort').value = params.get('sort') || '';
+  const picked = () => Object.values(sel).flatMap(s => [...s]);
+  const active = sel.species.size === 1 && A.CATS[[...sel.species][0]] ? [...sel.species][0] : (sel.plan.size ? 'plan' : (avail && !picked().length ? 'new' : ''));
+  A.init(active);
+  $('#demoNote').hidden = !S.demo;
+
+  function syncUrl() {
+    const o = {};
+    GROUPS.forEach(g => { if (sel[g.key].size) o[g.key] = [...sel[g.key]].join(','); });
+    if (avail) o.avail = 1;
+    if ($('#sort').value) o.sort = $('#sort').value;
+    history.replaceState(null, '', A.shopUrl(o));
+  }
+  const matches = (p, skip) => GROUPS.every(g => g.key === skip || !sel[g.key].size || g.get(p).some(v => sel[g.key].has(v))) && (!avail || p.status === 'available');
+
+  function title() {
+    const pk = picked();
+    if (avail && !pk.length) return '新上架';
+    if (!pk.length) return '所有植株';
+    const sp = [...sel.species].join('、'), rest = [...sel.form, ...sel.root, ...sel.price, ...sel.plan].join('、');
+    return [sp, rest].filter(Boolean).join(' ・ ');
+  }
+  function crumbs() {
+    const sp = sel.species.size === 1 ? [...sel.species][0] : '';
+    const parts = ['<a href="index.html">首頁</a>', `<a href="shop.html">所有植株</a>`];
+    if (sp && A.CATS[sp]) parts.push(`<a href="${A.catUrl(sp)}">${sp}</a>`);
+    $('#crumbs').innerHTML = parts.join(' / ');
+  }
+  function renderFilters() {
+    const quick = [['所有植株', A.shopUrl(), !picked().length && !avail], ['新上架（可購買）', A.shopUrl({avail: 1}), avail && !picked().length],
+      ...Object.keys(A.CATS).map(k => [k, A.shopUrl({species: k}), sel.species.size === 1 && sel.species.has(k) && picked().length === 1]),
+      ['新手方案', A.shopUrl({plan: '新手方案'}), sel.plan.size && picked().length === 1]];
+    $('#quick').innerHTML = quick.map(([l, h, on]) => `<a href="${h}" aria-current="${!!on}">${l}</a>`).join('');
+    $('#fgroups').innerHTML = GROUPS.map(g => {
+      const opts = g.vals.map(v => ({v, n: P.filter(p => matches(p, g.key) && g.get(p).includes(v)).length})).filter(o => o.n || sel[g.key].has(o.v));
+      if (!opts.length) return '';
+      return `<div class="fgroup"><h4>${g.name}</h4>${opts.map(o =>
+        `<label><input type="checkbox" data-g="${g.key}" value="${o.v}" ${sel[g.key].has(o.v) ? 'checked' : ''}>${o.v} <span class="n">(${o.n})</span></label>`).join('')}</div>`;
+    }).join('') + `<div class="fgroup"><h4>狀態</h4><label><input type="checkbox" id="availBox" ${avail ? 'checked' : ''}>只看可購買</label></div>`;
+  }
+  function render() {
+    const rank = (p) => p.status === 'available' ? 0 : p.status === 'reserved' ? 1 : 2;
+    const s = $('#sort').value;
+    const list = P.filter(p => matches(p)).sort((a, b) => rank(a) - rank(b) || (s === 'asc' ? a.price - b.price : s === 'desc' ? b.price - a.price : 0));
+    const t = title();
+    $('#plpTitle').textContent = `${t} (${list.length})`;
+    document.title = `${t}｜一植仙 CACTOPIA`;
+    $('#pgrid').innerHTML = list.map(A.card).join('');
+    $('#pempty').hidden = list.length > 0;
+    $('#filtersDone').textContent = `查看結果 (${list.length})`;
+    renderFilters(); crumbs(); syncUrl();
+  }
+  $('#fgroups').addEventListener('change', e => {
+    const i = e.target;
+    if (i.id === 'availBox') avail = i.checked;
+    else if (i.dataset.g) i.checked ? sel[i.dataset.g].add(i.value) : sel[i.dataset.g].delete(i.value);
+    render();
+  });
+  $('#sort').onchange = render;
+
+  const plp = $('#plp');
+  const mobile = () => matchMedia('(max-width:1024px)').matches;
+  if (mobile()) $('#filterLabel').textContent = '篩選';
+  $('#filterToggle').onclick = () => {
+    if (mobile()) { plp.classList.add('open'); document.body.style.overflow = 'hidden'; return; }
+    plp.classList.toggle('off'); $('#filterLabel').textContent = plp.classList.contains('off') ? '顯示篩選' : '隱藏篩選';
+  };
+  const closeFilters = () => { plp.classList.remove('open'); document.body.style.overflow = ''; };
+  $('#filtersClose').onclick = closeFilters; $('#filtersDone').onclick = closeFilters;
+  render();
+})();
+</script>
+</body>
+</html>

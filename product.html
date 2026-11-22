@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一植仙 CACTOPIA</title>
+<meta name="description" content="一植仙 CACTOPIA — 每一株都是獨一無二的個體，照片即實物。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+}}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="page"></main>
+<div id="site-footer"></div>
+
+<dialog class="v3d" id="v3d" aria-label="3D 檢視">
+  <div class="v3d-bar"><span id="v3dTitle"></span><span class="muted" id="v3dHint">拖曳旋轉・滾輪或雙指縮放</span>
+    <button class="pill ghost" id="v3dReset">重設視角</button><button class="close" data-close3d aria-label="關閉">✕</button></div>
+  <div class="v3d-stage" id="v3dStage"><div class="v3d-load" id="v3dLoad">載入 3D 中…</div></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+<script>
+(() => {
+  const A = window.APP;
+  const p = A.bySku(new URLSearchParams(location.search).get('sku') || '');
+  A.init(p && A.CATS[p.species] ? p.species : '');
+  const {$, esc, nt, S} = A;
+  if (!p) {
+    $('#page').innerHTML = `<div class="notfound px"><h1>找不到這株植物</h1><p class="muted">它可能已下架或編號有誤。</p><a class="pill" href="shop.html">看所有植株</a></div>`;
+    return;
+  }
+  document.title = `${p.name}｜一植仙 CACTOPIA`;
+  const crumbs = ['<a href="index.html">首頁</a>', '<a href="shop.html">所有植株</a>'];
+  if (A.CATS[p.species]) crumbs.push(`<a href="${A.catUrl(p.species)}">${p.species}</a>`);
+  if (p.forms[0]) crumbs.push(`<a href="${A.shopUrl({species: p.species, form: p.forms[0]})}">${p.forms[0]}</a>`);
+  const like = A.P.filter(x => x.sku !== p.sku && x.status === 'available' && (x.species === p.species || x.forms.some(f => p.forms.includes(f))));
+
+  $('#page').innerHTML = `
+    <div class="crumbs px">${crumbs.join(' / ')}</div>
+    <div class="pdp px">
+      <div class="thumbs" id="thumbs">${p.imgs.length > 1 ? p.imgs.map((s, i) => `<button data-i="${i}" aria-label="第 ${i + 1} 張"><img src="${s}" alt=""></button>`).join('') : ''}</div>
+      <div class="mainimg"><img id="mainImg" alt="${esc(p.name)}">
+        <div class="spinwrap" id="spinWrap" hidden><img id="spinImg" alt="${esc(p.name)} 360° 旋轉" draggable="false"><span class="spinhint">← 拖曳旋轉 →</span></div>
+        ${(p.spin && p.spin.length) || p.model ? `<div class="modes" role="group" aria-label="檢視方式">
+          <button data-mode="photo" aria-pressed="true">照片</button>
+          ${p.spin && p.spin.length ? '<button data-mode="spin" aria-pressed="false">360°</button>' : ''}
+          ${p.model ? '<button data-mode="3d" aria-pressed="false">3D</button>' : ''}</div>` : ''}
+        ${p.imgs.length > 1 ? '<div class="nav"><button id="prev" aria-label="上一張">‹</button><button id="next" aria-label="下一張">›</button></div>' : ''}</div>
+      <div class="pinfo">
+        ${A.tagOf(p)}
+        <h1>${esc(p.name)}</h1>
+        <div class="cat">${esc(A.catLine(p))}</div>
+        <div class="price">${nt(p.price)}</div>
+        <div class="spec-h"><span>規格</span><span class="muted">${p.sku}${S.demo ? '（範例）' : ''}</span></div>
+        <div class="specs">${[['根系', p.root], ['球徑', p.size ? p.size + ' cm' : '—'], ['盆徑', p.pot || '—']].map(([k, v]) => `<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>
+        <div class="stack">
+          <button class="pill lg" id="addBtn"></button>
+          <a class="pill ghost lg" href="${A.FB}" target="_blank" rel="noopener">到 FB 社團詢問</a>
+        </div>
+        <p class="note">${esc(p.note || '')}</p>
+        <div class="acc">
+          <details open><summary>商品說明</summary><p>${p.multi ? '由一植仙代挑，實際植株會和照片不同。' : '現品一點物：收到的就是照片中的這一株。'}植株會隨季節與澆水狀態稍有變化。</p></details>
+          <details><summary>照顧重點</summary><p>介質完全乾透再澆水；半日照、避免夏季直射曝曬；梅雨與颱風季避雨通風。收到後先修根、晾乾，再入盆。</p></details>
+          <details><summary>運送與售後</summary><p>7-11 店到店，運費 ${S.shipping || 60} 元${p.freeShip ? '（本商品免運）' : ''}。修根整理後以衛生紙、加厚氣泡紙、報紙多層包裝。只寄送台灣。</p></details>
+        </div>
+      </div>
+    </div>
+    ${like.length ? `<section class="block px">${A.railHead('你可能也會喜歡', 'likeRail')}<div class="rail" id="likeRail">${like.map(A.card).join('')}</div></section>` : ''}`;
+
+  let idx = 0;
+  const show = () => {
+    $('#mainImg').src = p.imgs[idx];
+    document.querySelectorAll('#thumbs button').forEach((b, i) => b.setAttribute('aria-current', i === idx));
+  };
+  $('#thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { idx = +b.dataset.i; show(); } });
+  if ($('#prev')) {
+    $('#prev').onclick = () => { idx = (idx - 1 + p.imgs.length) % p.imgs.length; show(); };
+    $('#next').onclick = () => { idx = (idx + 1) % p.imgs.length; show(); };
+    document.addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (e.key === 'ArrowLeft') $('#prev').click(); if (e.key === 'ArrowRight') $('#next').click(); });
+  }
+  const btn = $('#addBtn');
+  function refresh() {
+    if (p.status !== 'available') { btn.textContent = A.STATUS[p.status]; btn.disabled = true; return; }
+    const n = A.inCart(p.sku);
+    btn.textContent = n && !p.multi ? '已在購物車・前往結帳' : (p.multi && n ? `加入購物車（已有 ${n}）` : '加入購物車');
+  }
+  btn.onclick = () => { if (A.inCart(p.sku) && !p.multi) A.openCart(); else { A.add(p.sku); A.openCart(); } };
+  A.onCart(refresh);
+  show(); refresh();
+
+  // ---------- 360° spin ----------
+  const wrap = $('#spinWrap'), spinImg = $('#spinImg');
+  let frame = 0, spinReady = false, auto = null;
+  function startSpin() {
+    if (!p.spin || !p.spin.length) return;
+    if (!spinReady) { p.spin.forEach(src => { const im = new Image(); im.src = src; }); spinReady = true; }
+    wrap.hidden = false; spinImg.src = p.spin[frame];
+    clearInterval(auto);
+    auto = setInterval(() => { frame = (frame + 1) % p.spin.length; spinImg.src = p.spin[frame]; }, 120);
+  }
+  function stopSpin() { clearInterval(auto); wrap.hidden = true; }
+  let dragX = null, startFrame = 0;
+  wrap.addEventListener('pointerdown', e => { clearInterval(auto); dragX = e.clientX; startFrame = frame; wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', e => {
+    if (dragX === null) return;
+    const step = wrap.clientWidth / p.spin.length / 1.5;  // drag ~2/3 of the width = one full turn
+    const n = p.spin.length;
+    frame = ((startFrame - Math.round((e.clientX - dragX) / step)) % n + n) % n;
+    spinImg.src = p.spin[frame];
+  });
+  ['pointerup', 'pointercancel'].forEach(t => wrap.addEventListener(t, () => { dragX = null; }));
+
+  // ---------- 3D (Gaussian splat) ----------
+  const dlg = $('#v3d');
+  let viewer = null;
+  async function open3d() {
+    $('#v3dTitle').textContent = p.name + '・3D';
+    dlg.showModal();
+    if (viewer) { viewer.resize(); return; }
+    try {
+      const THREE = await import('three');
+      const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
+      const {SparkRenderer, SplatMesh} = await import('@sparkjsdev/spark');
+      const stage = $('#v3dStage');
+      const renderer = new THREE.WebGLRenderer({antialias: false});
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      stage.appendChild(renderer.domElement);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(getComputedStyle(document.body).backgroundColor);
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
+      scene.add(new SparkRenderer({renderer}));
+      const splat = new SplatMesh({url: p.model});
+      if (p.modelFlip !== false) splat.quaternion.set(1, 0, 0, 0);
+      scene.add(splat);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+      controls.addEventListener('start', () => { controls.autoRotate = false; });
+      let home = {pos: new THREE.Vector3(0, 0.6, 3), target: new THREE.Vector3()};
+      const reset = () => { camera.position.copy(home.pos); controls.target.copy(home.target); controls.update(); };
+      const resize = () => {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+      };
+      resize(); reset();
+      addEventListener('resize', resize);
+      renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+      await splat.initialized;
+      // frame the plant: aim at the centre of the splat and back off to fit it
+      const box = splat.getBoundingBox(true).applyMatrix4(splat.matrixWorld);
+      if (!box.isEmpty()) {
+        const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length();
+        home = {pos: c.clone().add(new THREE.Vector3(0, size * 0.35, size * 1.1)), target: c};
+        camera.near = size / 100; camera.far = size * 100; camera.updateProjectionMatrix();
+        reset();
+      }
+      $('#v3dLoad').hidden = true;
+      viewer = {resize, reset};
+    } catch (err) {
+      $('#v3dLoad').textContent = '3D 載入失敗，請稍後再試或改看照片。';
+      console.error(err);
+    }
+  }
+  $('#v3dReset').onclick = () => viewer && viewer.reset();
+  dlg.addEventListener('click', e => { if (e.target.closest('[data-close3d]')) dlg.close(); });
+  dlg.addEventListener('close', () => { const b = document.querySelector('[data-mode="photo"]'); b && b.click(); });
+
+  document.querySelector('.modes')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]'); if (!b) return;
+    document.querySelectorAll('.modes [data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (b.dataset.mode === 'spin') startSpin(); else stopSpin();
+    if (b.dataset.mode === '3d') open3d();
+  });
+  // picking a thumbnail goes back to photo mode
+  $('#thumbs').addEventListener('click', () => { const b = document.querySelector('[data-mode="photo"]'); b && b.click(); });
+})();
+</script>
+</body>
+</html>
