@@ -53,7 +53,6 @@
     {key:'form', name:'型態', vals:['大疣','皺疣','綴化','錦斑','毛毛'], get:p => p.forms},
     {key:'root', name:'根系', vals:['實生','實根','降接'], get:p => [p.root]},
     {key:'price', name:'價格', vals:PRICES, get:p => [priceBand(p.price)]},
-    {key:'plan', name:'系列', vals:['新手方案'], get:p => isPlan(p) ? ['新手方案'] : []},
   ];
 
   // ----- state from URL -----
@@ -62,7 +61,7 @@
   let avail = params.get('avail') === '1';
   $('#sort').value = params.get('sort') || '';
   const picked = () => Object.values(sel).flatMap(s => [...s]);
-  const active = sel.species.size === 1 && A.CATS[[...sel.species][0]] ? [...sel.species][0] : (sel.plan.size ? 'plan' : (avail && !picked().length ? 'new' : ''));
+  const active = sel.species.size === 1 && A.CATS[[...sel.species][0]] ? [...sel.species][0] : (avail && !picked().length ? 'new' : '');
   A.init(active);
   $('#demoNote').hidden = !S.demo;
 
@@ -79,7 +78,7 @@
     const pk = picked();
     if (avail && !pk.length) return '新上架';
     if (!pk.length) return '所有植株';
-    const sp = [...sel.species].join('、'), rest = [...sel.form, ...sel.root, ...sel.price, ...sel.plan].join('、');
+    const sp = [...sel.species].join('、'), rest = [...sel.form, ...sel.root, ...sel.price].join('、');
     return [sp, rest].filter(Boolean).join(' ・ ');
   }
   function crumbs() {
@@ -90,8 +89,7 @@
   }
   function renderFilters() {
     const quick = [['所有植株', A.shopUrl(), !picked().length && !avail], ['新上架（可購買）', A.shopUrl({avail: 1}), avail && !picked().length],
-      ...Object.keys(A.CATS).map(k => [k, A.shopUrl({species: k}), sel.species.size === 1 && sel.species.has(k) && picked().length === 1]),
-      ['新手方案', A.shopUrl({plan: '新手方案'}), sel.plan.size && picked().length === 1]];
+      ...Object.keys(A.CATS).map(k => [k, A.shopUrl({species: k}), sel.species.size === 1 && sel.species.has(k) && picked().length === 1])];
     $('#quick').innerHTML = quick.map(([l, h, on]) => `<a href="${h}" aria-current="${!!on}">${l}</a>`).join('');
     $('#fgroups').innerHTML = GROUPS.map(g => {
       const opts = g.vals.map(v => ({v, n: P.filter(p => matches(p, g.key) && g.get(p).includes(v)).length})).filter(o => o.n || sel[g.key].has(o.v));

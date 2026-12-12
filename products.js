@@ -979,39 +979,5 @@ window.PRODUCTS = [
    "images/fb_048_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
- },
- {
-  "sku": "NB-500",
-  "name": "新手方案・一顆",
-  "species": "銀冠玉",
-  "forms": [],
-  "root": "實生",
-  "size": 4.5,
-  "pot": "含盆",
-  "price": 500,
-  "status": "available",
-  "imgs": [
-   "images/090_0.jpg"
-  ],
-  "note": "由一植仙代挑健康可愛、直徑 4.5 cm 以上的植株，含盆寄出，免運費。",
-  "multi": true,
-  "freeShip": true
- },
- {
-  "sku": "NB-900",
-  "name": "新手方案・兩顆",
-  "species": "銀冠玉",
-  "forms": [],
-  "root": "實生",
-  "size": 4.5,
-  "pot": "含盆",
-  "price": 900,
-  "status": "available",
-  "imgs": [
-   "images/090_1.jpg"
-  ],
-  "note": "代挑兩顆，直徑 4.5 cm 以上，含盆寄出，免運費。",
-  "multi": true,
-  "freeShip": true
  }
 ];

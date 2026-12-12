@@ -93,7 +93,7 @@
         <div><h4>${c}</h4><a href="${A.shopUrl({species: c})}">所有${c}</a><a href="${A.shopUrl({species: c, avail: 1})}">只看可購買</a></div>
         <div><h4>型態</h4>${forms.map(f => `<a href="${A.shopUrl({species: c, form: f})}">${c}${f}</a>`).join('') || '<span class="muted">即將上架</span>'}</div>
         <div><h4>根系</h4>${roots.map(r => `<a href="${A.shopUrl({species: c, root: r})}">${r}${c}</a>`).join('')}</div>
-        <div><h4>其他品種</h4>${Object.keys(A.CATS).filter(k => k !== c).map(k => `<a href="${A.catUrl(k)}">${k}</a>`).join('')}<a href="${A.shopUrl({plan: '新手方案'})}">新手方案</a></div>
+        <div><h4>其他品種</h4>${Object.keys(A.CATS).filter(k => k !== c).map(k => `<a href="${A.catUrl(k)}">${k}</a>`).join('')}</div>
       </div>
     </section>`;
 })();

@@ -92,7 +92,6 @@
           ${item('銀冠玉', catUrl('銀冠玉'), '銀冠玉', megaFor('銀冠玉'))}
           ${item('烏羽玉', catUrl('烏羽玉'), '烏羽玉', megaFor('烏羽玉'))}
           ${item('翠冠玉', catUrl('翠冠玉'), '翠冠玉', megaFor('翠冠玉'))}
-          ${item('plan', shopUrl({plan: '新手方案'}), '新手方案')}
           ${item('learn', 'index.html#learn', '栽培知識')}
         </nav>
         <div class="icons">
@@ -113,7 +112,7 @@
     $('#site-footer').outerHTML = `
       <footer class="px">
         <div class="fcols">
-          <div><h4>選購</h4><a href="${shopUrl({avail: 1})}">新上架</a><a href="${catUrl('銀冠玉')}">銀冠玉</a><a href="${catUrl('烏羽玉')}">烏羽玉</a><a href="${catUrl('翠冠玉')}">翠冠玉</a><a href="${shopUrl({plan: '新手方案'})}">新手方案</a></div>
+          <div><h4>選購</h4><a href="${shopUrl({avail: 1})}">新上架</a><a href="${catUrl('銀冠玉')}">銀冠玉</a><a href="${catUrl('烏羽玉')}">烏羽玉</a><a href="${catUrl('翠冠玉')}">翠冠玉</a></div>
           <div><h4>協助</h4><a href="index.html#how">購買方式</a><a href="index.html#how">寄送範圍</a><a href="index.html#faq">常見問題</a></div>
           <div><h4>知識</h4><a href="index.html#learn">栽培知識</a><a href="index.html#shopby">品種與型態</a><a href="index.html#community">植友與藏品</a></div>
           <div><h4>關於一植仙</h4><a href="index.html#about">我們的故事</a><a href="${FBP}" target="_blank" rel="noopener">FB 粉專</a><a href="${FB}" target="_blank" rel="noopener">FB 社團</a><a href="${IG}" target="_blank" rel="noopener">Instagram</a></div>
@@ -154,7 +153,7 @@
         <div class="drawer-head"><span class="logo">一植仙</span><button class="close" data-close aria-label="關閉">✕</button></div>
         <nav class="mlinks">
           <a href="${shopUrl({avail: 1})}">新上架</a><a href="${catUrl('銀冠玉')}">銀冠玉</a><a href="${catUrl('烏羽玉')}">烏羽玉</a>
-          <a href="${catUrl('翠冠玉')}">翠冠玉</a><a href="${shopUrl({plan: '新手方案'})}">新手方案</a><a href="index.html#learn">栽培知識</a>
+          <a href="${catUrl('翠冠玉')}">翠冠玉</a><a href="index.html#learn">栽培知識</a>
           <div class="small"><a href="${shopUrl()}">所有植株</a><a href="index.html#how">購買方式</a><a href="index.html#faq">常見問題</a><a href="index.html#about">關於一植仙</a></div>
         </nav>
         <a class="pill" href="${FB}" target="_blank" rel="noopener">加入 FB 社團</a></div></dialog>
@@ -269,6 +268,7 @@
     <a class="pcard ${p.status}" href="${productUrl(p.sku)}">
       <div class="img"><img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy">${p.model ? '<span class="badge-3d">3D</span>' : (p.spin && p.spin.length ? '<span class="badge-3d">360°</span>' : '')}</div>
       <div class="meta">${tagOf(p)}<span class="name">${esc(p.name)}</span>
+        <span class="sub">編號 ${esc(code(p))}</span>
         <span class="sub">${esc(catLine(p))}</span>
         <span class="sub">${esc([p.root, p.size ? '⌀' + p.size + ' cm' : '', p.pot].filter(Boolean).join('・'))}</span>
         <span class="price">${p.price ? nt(p.price) : STATUS[p.status] || '—'}</span></div>
