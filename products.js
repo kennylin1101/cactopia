@@ -14,11 +14,16 @@ window.PRODUCTS = [
   "size": 5.5,
   "pot": "",
   "price": 2000,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_049.jpg"
+   "images/fb_049.jpg",
+   "images/fb_049_1.jpg",
+   "images/fb_049_2.jpg",
+   "images/fb_049_3.jpg",
+   "images/fb_049_4.jpg",
+   "images/fb_049_5.jpg"
   ],
-  "note": "12/10 社團上架。球徑約 5.5 公分。"
+  "note": "12/10 社團上架。已售出，僅供參考。球徑約 5.5 公分。"
  },
  {
   "sku": "FR-050",
@@ -31,11 +36,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_050.jpg"
+   "images/fb_050.jpg",
+   "images/fb_050_1.jpg",
+   "images/fb_050_2.jpg",
+   "images/fb_050_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-051",
@@ -48,11 +56,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1200,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_051.jpg"
+   "images/fb_051.jpg",
+   "images/fb_051_1.jpg",
+   "images/fb_051_2.jpg",
+   "images/fb_051_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-052",
@@ -65,11 +76,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_052.jpg"
+   "images/fb_052.jpg",
+   "images/fb_052_1.jpg",
+   "images/fb_052_2.jpg",
+   "images/fb_052_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-053",
@@ -82,7 +96,9 @@ window.PRODUCTS = [
   "price": 1200,
   "status": "available",
   "imgs": [
-   "images/fb_053.jpg"
+   "images/fb_053.jpg",
+   "images/fb_053_1.jpg",
+   "images/fb_053_2.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -97,11 +113,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 2500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_054.jpg"
+   "images/fb_054.jpg",
+   "images/fb_054_1.jpg",
+   "images/fb_054_2.jpg",
+   "images/fb_054_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-055",
@@ -114,11 +133,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1800,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_055.jpg"
+   "images/fb_055.jpg",
+   "images/fb_055_1.jpg",
+   "images/fb_055_2.jpg",
+   "images/fb_055_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-056",
@@ -133,7 +155,10 @@ window.PRODUCTS = [
   "price": 6000,
   "status": "available",
   "imgs": [
-   "images/fb_056.jpg"
+   "images/fb_056.jpg",
+   "images/fb_056_1.jpg",
+   "images/fb_056_2.jpg",
+   "images/fb_056_3.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -151,7 +176,11 @@ window.PRODUCTS = [
   "price": 2800,
   "status": "available",
   "imgs": [
-   "images/fb_057.jpg"
+   "images/fb_057.jpg",
+   "images/fb_057_1.jpg",
+   "images/fb_057_2.jpg",
+   "images/fb_057_3.jpg",
+   "images/fb_057_4.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -168,7 +197,11 @@ window.PRODUCTS = [
   "price": 1500,
   "status": "available",
   "imgs": [
-   "images/fb_058.jpg"
+   "images/fb_058.jpg",
+   "images/fb_058_1.jpg",
+   "images/fb_058_2.jpg",
+   "images/fb_058_3.jpg",
+   "images/fb_058_4.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -183,11 +216,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1600,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_059.jpg"
+   "images/fb_059.jpg",
+   "images/fb_059_1.jpg",
+   "images/fb_059_2.jpg",
+   "images/fb_059_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-060",
@@ -202,7 +238,11 @@ window.PRODUCTS = [
   "price": 3500,
   "status": "available",
   "imgs": [
-   "images/fb_060.jpg"
+   "images/fb_060.jpg",
+   "images/fb_060_1.jpg",
+   "images/fb_060_2.jpg",
+   "images/fb_060_3.jpg",
+   "images/fb_060_4.jpg"
   ],
   "note": "12/10 社團上架。側邊有水垢。"
  },
@@ -217,11 +257,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1800,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_061.jpg"
+   "images/fb_061.jpg",
+   "images/fb_061_1.jpg",
+   "images/fb_061_2.jpg",
+   "images/fb_061_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-062",
@@ -234,11 +277,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 2500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_062.jpg"
+   "images/fb_062.jpg",
+   "images/fb_062_1.jpg",
+   "images/fb_062_2.jpg",
+   "images/fb_062_3.jpg"
   ],
-  "note": "12/10 社團上架。這顆拍照時白到發光。"
+  "note": "12/10 社團上架。已售出，僅供參考。這顆拍照時白到發光。"
  },
  {
   "sku": "FR-063",
@@ -253,7 +299,11 @@ window.PRODUCTS = [
   "price": 1200,
   "status": "available",
   "imgs": [
-   "images/fb_063.jpg"
+   "images/fb_063.jpg",
+   "images/fb_063_1.jpg",
+   "images/fb_063_2.jpg",
+   "images/fb_063_3.jpg",
+   "images/fb_063_4.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -270,7 +320,12 @@ window.PRODUCTS = [
   "price": 1600,
   "status": "available",
   "imgs": [
-   "images/fb_064.jpg"
+   "images/fb_064.jpg",
+   "images/fb_064_1.jpg",
+   "images/fb_064_2.jpg",
+   "images/fb_064_3.jpg",
+   "images/fb_064_4.jpg",
+   "images/fb_064_5.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -287,7 +342,11 @@ window.PRODUCTS = [
   "price": 8500,
   "status": "available",
   "imgs": [
-   "images/fb_065.jpg"
+   "images/fb_065.jpg",
+   "images/fb_065_1.jpg",
+   "images/fb_065_2.jpg",
+   "images/fb_065_3.jpg",
+   "images/fb_065_4.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -304,7 +363,9 @@ window.PRODUCTS = [
   "price": 700,
   "status": "available",
   "imgs": [
-   "images/fb_066.jpg"
+   "images/fb_066.jpg",
+   "images/fb_066_1.jpg",
+   "images/fb_066_2.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -319,11 +380,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 3200,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_067.jpg"
+   "images/fb_067.jpg",
+   "images/fb_067_1.jpg",
+   "images/fb_067_2.jpg",
+   "images/fb_067_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "DI-068",
@@ -338,7 +402,10 @@ window.PRODUCTS = [
   "price": 1200,
   "status": "available",
   "imgs": [
-   "images/fb_068.jpg"
+   "images/fb_068.jpg",
+   "images/fb_068_1.jpg",
+   "images/fb_068_2.jpg",
+   "images/fb_068_3.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -353,11 +420,13 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1200,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_069.jpg"
+   "images/fb_069.jpg",
+   "images/fb_069_1.jpg",
+   "images/fb_069_2.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-070",
@@ -370,11 +439,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 2800,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_070.jpg"
+   "images/fb_070.jpg",
+   "images/fb_070_1.jpg",
+   "images/fb_070_2.jpg",
+   "images/fb_070_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "DI-071",
@@ -388,11 +460,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 1200,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_071.jpg"
+   "images/fb_071.jpg",
+   "images/fb_071_1.jpg",
+   "images/fb_071_2.jpg",
+   "images/fb_071_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "WI-072",
@@ -405,11 +480,17 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 3500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_072.jpg"
+   "images/fb_072.jpg",
+   "images/fb_072_1.jpg",
+   "images/fb_072_2.jpg",
+   "images/fb_072_3.jpg",
+   "images/fb_072_4.jpg",
+   "images/fb_072_5.jpg",
+   "images/fb_072_6.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-073",
@@ -422,11 +503,15 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 2800,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_073.jpg"
+   "images/fb_073.jpg",
+   "images/fb_073_1.jpg",
+   "images/fb_073_2.jpg",
+   "images/fb_073_3.jpg",
+   "images/fb_073_4.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-074",
@@ -439,11 +524,14 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 5500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_074.jpg"
+   "images/fb_074.jpg",
+   "images/fb_074_1.jpg",
+   "images/fb_074_2.jpg",
+   "images/fb_074_3.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-075",
@@ -456,11 +544,17 @@ window.PRODUCTS = [
   "size": null,
   "pot": "",
   "price": 7500,
-  "status": "available",
+  "status": "sold",
   "imgs": [
-   "images/fb_075.jpg"
+   "images/fb_075.jpg",
+   "images/fb_075_1.jpg",
+   "images/fb_075_2.jpg",
+   "images/fb_075_3.jpg",
+   "images/fb_075_4.jpg",
+   "images/fb_075_5.jpg",
+   "images/fb_075_6.jpg"
   ],
-  "note": "12/10 社團上架。"
+  "note": "12/10 社團上架。已售出，僅供參考。"
  },
  {
   "sku": "FR-076",
@@ -475,7 +569,14 @@ window.PRODUCTS = [
   "price": 14000,
   "status": "available",
   "imgs": [
-   "images/fb_076.jpg"
+   "images/fb_076.jpg",
+   "images/fb_076_1.jpg",
+   "images/fb_076_2.jpg",
+   "images/fb_076_3.jpg",
+   "images/fb_076_4.jpg",
+   "images/fb_076_5.jpg",
+   "images/fb_076_6.jpg",
+   "images/fb_076_7.jpg"
   ],
   "note": "12/10 社團上架。"
  },
@@ -490,7 +591,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_023.jpg"
+   "images/fb_023.jpg",
+   "images/fb_023_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -505,7 +607,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_024.jpg"
+   "images/fb_024.jpg",
+   "images/fb_024_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -520,7 +623,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_025.jpg"
+   "images/fb_025.jpg",
+   "images/fb_025_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -535,7 +639,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_026.jpg"
+   "images/fb_026.jpg",
+   "images/fb_026_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -550,7 +655,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_027.jpg"
+   "images/fb_027.jpg",
+   "images/fb_027_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -565,7 +671,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_028.jpg"
+   "images/fb_028.jpg",
+   "images/fb_028_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -580,7 +687,8 @@ window.PRODUCTS = [
   "price": 300,
   "status": "available",
   "imgs": [
-   "images/fb_029.jpg"
+   "images/fb_029.jpg",
+   "images/fb_029_1.jpg"
   ],
   "note": "12/9 粉專福利場。"
  },
@@ -595,7 +703,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_030.jpg"
+   "images/fb_030.jpg",
+   "images/fb_030_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -610,7 +719,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_031.jpg"
+   "images/fb_031.jpg",
+   "images/fb_031_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -625,7 +735,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_032.jpg"
+   "images/fb_032.jpg",
+   "images/fb_032_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -640,7 +751,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_033.jpg"
+   "images/fb_033.jpg",
+   "images/fb_033_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -655,7 +767,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_034.jpg"
+   "images/fb_034.jpg",
+   "images/fb_034_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -670,7 +783,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_035.jpg"
+   "images/fb_035.jpg",
+   "images/fb_035_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -685,7 +799,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_036.jpg"
+   "images/fb_036.jpg",
+   "images/fb_036_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -700,7 +815,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_037.jpg"
+   "images/fb_037.jpg",
+   "images/fb_037_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -715,7 +831,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_038.jpg"
+   "images/fb_038.jpg",
+   "images/fb_038_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -730,7 +847,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_040.jpg"
+   "images/fb_040.jpg",
+   "images/fb_040_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -745,7 +863,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_041.jpg"
+   "images/fb_041.jpg",
+   "images/fb_041_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -760,7 +879,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_042.jpg"
+   "images/fb_042.jpg",
+   "images/fb_042_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -775,7 +895,8 @@ window.PRODUCTS = [
   "price": 400,
   "status": "available",
   "imgs": [
-   "images/fb_043.jpg"
+   "images/fb_043.jpg",
+   "images/fb_043_1.jpg"
   ],
   "note": "12/9 粉專福利場。"
  },
@@ -790,7 +911,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_044.jpg"
+   "images/fb_044.jpg",
+   "images/fb_044_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -805,7 +927,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_045.jpg"
+   "images/fb_045.jpg",
+   "images/fb_045_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -820,7 +943,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_046.jpg"
+   "images/fb_046.jpg",
+   "images/fb_046_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -835,7 +959,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_047.jpg"
+   "images/fb_047.jpg",
+   "images/fb_047_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
@@ -850,7 +975,8 @@ window.PRODUCTS = [
   "price": 0,
   "status": "sold",
   "imgs": [
-   "images/fb_048.jpg"
+   "images/fb_048.jpg",
+   "images/fb_048_1.jpg"
   ],
   "note": "12/9 粉專福利場。已售出，僅供參考。"
  },
