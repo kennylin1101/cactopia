@@ -172,15 +172,17 @@ header.main.hide{transform:translateY(-100%)}
 .fdone{display:none}
 
 /* ---------- PDP page ---------- */
-.pdp{display:grid;grid-template-columns:72px minmax(0,1fr) 400px;gap:16px;padding-top:24px}
-.thumbs{display:flex;flex-direction:column;gap:8px}
+/* photo column never taller than the screen, so photo and info stay in proportion at any zoom/window size */
+.pdp{--pimg:min(760px,calc(100vh - 240px),calc(100vw - 560px));display:grid;grid-template-columns:72px var(--pimg) minmax(320px,440px);justify-content:center;gap:16px;padding-top:24px}
+.thumbs{display:flex;flex-direction:column;gap:8px;max-height:var(--pimg);overflow-y:auto;scrollbar-width:none}
 .thumbs button{border:0;padding:0;background:var(--soft);cursor:pointer;border-radius:4px;overflow:hidden;opacity:.55}
 .thumbs button[aria-current="true"],.thumbs button:hover{opacity:1}
 .thumbs img{width:72px;height:72px;object-fit:cover}
 .mainimg{position:relative;background:var(--soft);align-self:start}
 .mainimg img{width:100%;aspect-ratio:1;object-fit:cover}
-.mainimg .nav{position:absolute;bottom:16px;right:16px;display:flex;gap:8px}
-.mainimg .nav button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#111;cursor:pointer;font-size:18px}
+.mainimg .nav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;pointer-events:none}
+.mainimg .nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#111;cursor:pointer;font-size:24px;line-height:1;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.mainimg .nav button:hover{background:#fff}
 .pinfo{padding:0 0 0 32px}
 .pinfo h1{font-size:28px;font-weight:500;margin-top:2px}
 .pinfo .cat{font-weight:500}
@@ -316,8 +318,9 @@ dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,
   .plp:not(.open) .fdone{display:none}
   .pgrid,.plp.off .pgrid{grid-template-columns:repeat(3,1fr)}
   .how{grid-template-columns:1fr 1fr}
-  .pdp{grid-template-columns:1fr}
-  .thumbs{flex-direction:row;order:2;overflow-x:auto}
+  .pdp{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .pdp>*{width:100%;max-width:680px}
+  .thumbs{flex-direction:row;order:2;overflow-x:auto;max-height:none}
   .mainimg{order:1}
   .pinfo{order:3;padding:0}
   .post-in{grid-template-columns:1fr;overflow:auto}
