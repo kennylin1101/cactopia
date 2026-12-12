@@ -62,8 +62,8 @@
         ${A.tagOf(p)}
         <h1>${esc(p.name)}</h1>
         <div class="cat">${esc(A.catLine(p))}</div>
-        <div class="price">${nt(p.price)}</div>
-        <div class="spec-h"><span>規格</span><span class="muted">${p.sku}${S.demo ? '（範例）' : ''}</span></div>
+        <div class="price">${p.price ? nt(p.price) : (p.status === 'sold' ? '已售出' : '—')}</div>
+        <div class="spec-h"><span>規格</span><span class="muted">${A.code(p)}${S.demo ? '（範例）' : ''}</span></div>
         <div class="specs">${[['根系', p.root], ['球徑', p.size ? p.size + ' cm' : '—'], ['盆徑', p.pot || '—']].map(([k, v]) => `<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>
         <div class="stack">
           <button class="pill lg" id="addBtn"></button>

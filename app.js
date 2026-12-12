@@ -13,6 +13,9 @@
   const imgOf = (id, i = 0) => POSTS.find(p => p.id === id)?.imgs[i] || '';
   const STATUS = {reserved: '保留中', sold: '已售出'};
   const isPlan = (p) => p.sku.startsWith('NB');
+  // internal numbers use Latin codes (FR-012); customers see the Chinese species name (銀冠玉-012)
+  const ZH = {FR: '銀冠玉', WI: '烏羽玉', DI: '翠冠玉', OT: '其他品種'};
+  const code = (p) => { const m = /^(FR|WI|DI|OT)-(\d+)$/.exec(p.sku); return m ? `${ZH[m[1]]}-${m[2]}` : p.sku; };
   const catLine = (p) => [p.species === '其他' ? '其他品種' : p.species, ...p.forms].join('・');
   const FB = 'https://www.facebook.com/groups/964044775006179';
   const FBP = 'https://www.facebook.com/profile.php?id=61578704421560';  // 一植仙 粉專
@@ -189,7 +192,7 @@
     const t = totals();
     $('#cartItems').innerHTML = t.ls.length ? t.ls.map(({p, q: n}) => `
       <div class="ci"><a href="${productUrl(p.sku)}"><img src="${p.imgs[0]}" alt=""></a>
-        <div><a class="n" href="${productUrl(p.sku)}">${esc(p.name)}</a><div class="s">${esc(catLine(p))}</div><div class="s">${p.sku}・${esc(p.root)}${p.size ? '・⌀' + p.size + ' cm' : ''}</div>
+        <div><a class="n" href="${productUrl(p.sku)}">${esc(p.name)}</a><div class="s">${esc(catLine(p))}</div><div class="s">${code(p)}・${esc(p.root)}${p.size ? '・⌀' + p.size + ' cm' : ''}</div>
           <div class="act">${p.multi ? `<span class="qty"><button data-q="${p.sku}" data-d="-1" aria-label="減少">−</button>${n}<button data-q="${p.sku}" data-d="1" aria-label="增加">＋</button></span>` : ''}<button class="rm" data-rm="${p.sku}">移除</button></div></div>
         <div class="r">${nt(p.price * n)}</div></div>`).join('') : '<p class="muted">購物車裡沒有商品。</p>';
     $('#cartSum').innerHTML = t.ls.length ? sumHtml(t) : '';
@@ -214,7 +217,7 @@
       const no = `CT${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${Math.floor(Math.random() * 90 + 10)}`;
       const text = [
         `【一植仙訂單】${no}${S.demo ? '（範例測試，非正式訂單）' : ''}`,
-        ...t.ls.map(({p, q: n}) => `・${p.sku} ${p.name}${n > 1 ? ` ×${n}` : ''}　${nt(p.price * n)}`),
+        ...t.ls.map(({p, q: n}) => `・${code(p)}${code(p) !== p.sku ? `（${p.sku}）` : ''} ${p.name}${n > 1 ? ` ×${n}` : ''}　${nt(p.price * n)}`),
         `小計 ${nt(t.sub)}／運費 ${t.ship ? nt(t.ship) : '免運'}／總計 ${nt(t.total)}`, '',
         `姓名：${f.name}`, `手機：${f.phone}`, `7-11 門市：${f.store}`,
         f.contact ? `FB／LINE：${f.contact}` : null, `付款：${f.pay}`, f.memo ? `備註：${f.memo}` : null,
@@ -268,7 +271,7 @@
       <div class="meta">${tagOf(p)}<span class="name">${esc(p.name)}</span>
         <span class="sub">${esc(catLine(p))}</span>
         <span class="sub">${esc([p.root, p.size ? '⌀' + p.size + ' cm' : '', p.pot].filter(Boolean).join('・'))}</span>
-        <span class="price">${nt(p.price)}</span></div>
+        <span class="price">${p.price ? nt(p.price) : STATUS[p.status] || '—'}</span></div>
     </a>`;
   const titleOf = (b) => { const m = b.match(/(第.集)[：:]\s*([^\s今看所。！？]{1,12})/); return m ? `烏羽玉屬特色 ${m[1]}：${m[2]}` : b.split(/[\n。！？]/)[0].slice(0, 26); };
   const story = (p, square) => `
@@ -289,7 +292,7 @@
     $('#cartCount').textContent = totals().count || '';
   }
 
-  window.APP = {POSTS, P, S, $, esc, nt, fmt, bySku, imgOf, STATUS, isPlan, catLine, CATS, FB, FBP,
+  window.APP = {POSTS, P, S, $, esc, nt, fmt, bySku, imgOf, STATUS, isPlan, code, catLine, CATS, FB, FBP,
     shopUrl, catUrl, productUrl, card, story, titleOf, tagOf, railHead, totals, add, setQty, inCart, openCart,
     onCart: (f) => listeners.push(f), init};
 })();
