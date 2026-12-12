@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=20261212172311">
 <script type="importmap">
 {"imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
@@ -29,8 +29,8 @@
 </dialog>
 
 <script src="data.js"></script>
-<script src="products.js"></script>
-<script src="app.js"></script>
+<script src="products.js?v=20261212172311"></script>
+<script src="app.js?v=20261212172311"></script>
 <script>
 (() => {
   const A = window.APP;
@@ -89,6 +89,10 @@
     $('#prev').onclick = () => { idx = (idx - 1 + p.imgs.length) % p.imgs.length; show(); };
     $('#next').onclick = () => { idx = (idx + 1) % p.imgs.length; show(); };
     document.addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (e.key === 'ArrowLeft') $('#prev').click(); if (e.key === 'ArrowRight') $('#next').click(); });
+    // swipe left/right on the photo (phones)
+    let sx = null;
+    $('#mainImg').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+    $('#mainImg').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) (dx < 0 ? $('#next') : $('#prev')).click(); });
   }
   const btn = $('#addBtn');
   function refresh() {
